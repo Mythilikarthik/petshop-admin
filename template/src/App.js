@@ -53,9 +53,23 @@ import GermanShepherd from './Pages/GermanShepherd';
 import GermanShepherdDirectory from './Pages/GermanShepherdDirectory';
 import Labrador from './Pages/Labrador';
 import LabradorDirectory from './Pages/LabradorDirectory';
+import Doberman from './Pages/Doberman';
+import DobermanDirectory from './Pages/DobermanDirectory';
+import PetCemeteriesAndCrematoriums from './Pages/PetCemeteriesAndCrematoriums';
+import PetCemeteriesAndCrematoriumsDirectory from './Pages/PetCemeteriesAndCrematoriumsDirectory';
+import PetFriendlyHotels from './Pages/PetFriendlyHotels';
+import PetFriendlyHotelsDirectory from './Pages/PetFriendlyHotelsDirectory';
+import DogTrainer from './Pages/DogTrainer';
+import DogTrainerDirectory from './Pages/DogTrainerDirectory';
+import PetFood from './Pages/PetFood';
+import PetFoodDirectory from './Pages/PetFoodDirectory';
+
 import PetInsuranceInIndia from './Pages/PetInsuranceInIndia';
 import PetInsuranceInIndiaDirectory from './Pages/PetInsuranceInIndiaDirectory';
+import PersianCat from './Pages/PersianCat';
+import PersianCatDirectory from './Pages/PersianCatDirectory';
 import FooterDirectoryCategory from './Pages/FooterDirectoryCategory';
+import { Helmet } from 'react-helmet-async';
 
 
 
@@ -112,6 +126,18 @@ function AppContent() {
   const [routeLoading, setRouteLoading] = useState(false);     // For page transitions
 
   const location = useLocation();
+
+  const defaultTitle =
+  location.pathname === '/'
+    ? 'Vet and Pets - Home'
+    : 'Vet and Pets - ' +
+      location.pathname
+        .replace(/^\/|\/$/g, '')
+        .split('/')
+        .map((seg) =>
+          seg.replace(/-/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase())
+        )
+        .join(' | ');
 
   // Handle initial API data loading
   useEffect(() => {
@@ -170,7 +196,10 @@ function AppContent() {
   }
 
   return (
-    <div className="App">      
+    <div className="App">  
+      <Helmet>
+        <title>{defaultTitle}</title>
+      </Helmet>
       <ScrollToTopOnNavigate />
       <Header home={home} />
       <GlobalReCaptchaTracker />
@@ -224,9 +253,24 @@ function AppContent() {
         <Route path='/german-shepherd-puppies-for-sale' element={<GermanShepherdDirectory />} />
         <Route path='/labrador-puppies-for-sale/:areaName' element={<Labrador />} />
         <Route path='/labrador-puppies-for-sale' element={<LabradorDirectory />} />
+        <Route path='/doberman-puppies-for-sale/:areaName' element={<Doberman />} />
+        <Route path='/doberman-puppies-for-sale' element={<DobermanDirectory />} />
+        <Route path='/pet-cemeteries-and-crematoriums/:cityName' element={<PetCemeteriesAndCrematoriums />} />
+        <Route path='/pet-cemeteries-and-crematoriums' element={<PetCemeteriesAndCrematoriumsDirectory />} />
+        <Route path='/pet-friendly-hotels/:areaName' element={<PetFriendlyHotels />} />
+        <Route path='/pet-friendly-hotels' element={<PetFriendlyHotelsDirectory />} />
+        <Route path='/dog-trainer/:areaName' element={<DogTrainer />} />
+        <Route path='/dog-trainer' element={<DogTrainerDirectory />} />
+        <Route path='/pet-food/:serviceName' element={<PetFood />} />
+        <Route path='/pet-food' element={<PetFoodDirectory />} />
+
         <Route path='/pet-insurance-in-india/:categories' element={<PetInsuranceInIndia />} />
         <Route path='/pet-insurance-in-india' element={<PetInsuranceInIndiaDirectory />} />
+        <Route path='/persian-cat-for-sale/:areaName' element={<PersianCat />} />
+        <Route path='/persian-cat-for-sale' element={<PersianCatDirectory />} />
         <Route path='/directory-categories' element={<FooterDirectoryCategory />} />
+        
+        
       </Routes>        
       <Footer home={home} categoryPage={categoryPage} />
       <a 
@@ -234,7 +278,15 @@ function AppContent() {
         className="whatsapp-float" 
         target="_blank" 
         rel="noopener noreferrer"
-        aria-label="Chat on WhatsApp"
+        aria-label="Chat on WhatsApp" 
+        onClick={() => {
+          if (typeof window !== 'undefined' && typeof window.gtag === 'function') {
+            window.gtag('event', 'whatsapp_click', {
+              button_location: 'Floating',
+            });
+          }
+        }}
+        
       >
         <FaWhatsapp />
       </a>

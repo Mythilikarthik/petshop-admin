@@ -124,7 +124,14 @@ const BlogDetail = () => {
               href="https://wa.me/918870223852" 
               target="_blank" 
               rel="noopener noreferrer" 
-              className="sidebar-whatsapp-link"
+              className="sidebar-whatsapp-link" 
+              onClick={() => {
+                if (typeof window !== 'undefined' && typeof window.gtag === 'function') {
+                  window.gtag('event', 'whatsapp_click', {
+                    button_location: 'blog',
+                  });
+                }
+              }}
             >
           <div className="sidebar-whatsapp">
             <FaWhatsapp className="whatsapp-icon" /> 

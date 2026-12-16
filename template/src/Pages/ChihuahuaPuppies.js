@@ -4,10 +4,140 @@ import * as XLSX from 'xlsx';
 import { Container, Row, Col, Card, Badge, Spinner, Breadcrumb } from 'react-bootstrap';
 import excelFile from '../assets/chihuahua.xlsx';
 import { Helmet } from 'react-helmet-async';
+import PhoneRevealHtml from '../Components/PhoneRevealHtml';
 
 export default function ChihuahuaPuppies() {
   const [data, setData] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [revealedPhones, setRevealedPhones] = useState({});
+  
+//   const formatPhoneNumbersInHtml = (htmlContent, currentRevealed = revealedPhones) => {
+//   if (!htmlContent) return '';
+
+//   const parser = new DOMParser();
+//   const doc = parser.parseFromString(String(htmlContent), 'text/html');
+//   let phoneIdx = 0;
+
+//   const walker = doc.createTreeWalker(doc.body, NodeFilter.SHOW_TEXT, null, false);
+//   const textNodes = [];
+//   let node;
+//   while ((node = walker.nextNode())) {
+//     const parentEl = node.parentElement;
+//     if (
+//       parentEl &&
+//       (parentEl.closest('button.view-phone-btn') ||
+//         parentEl.closest('.revealed-phone-text') ||
+//         parentEl.closest('script, style'))
+//     ) {
+//       continue;
+//     }
+//     if (node.nodeValue && node.nodeValue.trim()) {
+//       textNodes.push(node);
+//     }
+//   }
+
+//   // Matches full phone numbers like:
+//   // +91-82967-60720, +91 98451 08247, +91-80-2555-0422, 091672 09344, (080) 2555 0422
+//   const phoneRegex =
+//     /(?:\+91[\s-]*|\(?0\d{2,4}\)?[\s-]*|\b)\d{2,5}(?:[\s-]*\d{2,5}){1,3}/g;
+
+//   textNodes.forEach((textNode) => {
+//     const text = textNode.nodeValue;
+//     phoneRegex.lastIndex = 0;
+
+//     const frag = doc.createDocumentFragment();
+//     let lastIndex = 0;
+//     let matchedAny = false;
+//     let match;
+
+//     while ((match = phoneRegex.exec(text)) !== null) {
+//       // Trim trailing spaces/hyphens and ensure there are at least 8 digits total
+//       const rawMatch = match[0].replace(/[\s-]+$/, '');
+//       const digitCount = (rawMatch.match(/\d/g) || []).length;
+//       if (digitCount < 8) continue;
+
+//       matchedAny = true;
+//       const start = match.index;
+//       const end = start + rawMatch.length;
+
+//       if (start > lastIndex) {
+//         frag.appendChild(doc.createTextNode(text.slice(lastIndex, start)));
+//       }
+
+//       const id = `phone_${phoneIdx++}`;
+//       if (currentRevealed[id]) {
+//         const span = doc.createElement('span');
+//         span.className = 'revealed-phone-text';
+//         span.textContent = rawMatch;
+//         frag.appendChild(span);
+//       } else {
+//         const btn = doc.createElement('button');
+//         btn.type = 'button';
+//         btn.className = 'view-phone-btn';
+//         btn.setAttribute('data-phone-id', id);
+//         btn.setAttribute('data-phone', rawMatch);
+//         btn.textContent = 'View Phone Number';
+//         frag.appendChild(btn);
+//       }
+
+//       lastIndex = end;
+//     }
+
+//     if (!matchedAny) return;
+
+//     if (lastIndex < text.length) {
+//       frag.appendChild(doc.createTextNode(text.slice(lastIndex)));
+//     }
+
+//     textNode.parentNode.replaceChild(frag, textNode);
+//   });
+
+//   return doc.body.innerHTML;
+// };
+  
+//   const handleRevealPhoneClick = (e, categoryName, locationName) => {
+//     const btn = e.target.closest('.view-phone-btn');
+//     if (!btn) return;
+  
+//     e.preventDefault();
+//     e.stopPropagation();
+  
+//     const phoneId = btn.getAttribute('data-phone-id');
+//     const phone = btn.getAttribute('data-phone');
+//     if (!phoneId || !phone) return;
+  
+//     const cleanCategory = String(categoryName || '')
+//       .toLowerCase()
+//       .trim()
+//       .replace(/[^a-z0-9]+/g, '_')
+//       .replace(/^_+|_+$/g, '');
+  
+//     const cleanLocation = String(locationName || '')
+//       .toLowerCase()
+//       .trim()
+//       .replace(/[^a-z0-9]+/g, '_')
+//       .replace(/^_+|_+$/g, '');
+  
+//     const eventName = `${cleanCategory}_${cleanLocation}`;
+  
+//     if (typeof window !== 'undefined') {
+//       if (typeof window.gtag === 'function') {
+//         window.gtag('event', eventName, {
+//           button_location: 'chihuahua_puppies',
+//         });
+//       } else if (Array.isArray(window.dataLayer)) {
+//         window.dataLayer.push({
+//           event: eventName,
+//           button_location: 'chihuahua_puppies',
+//         });
+//       }
+//     }
+  
+//     setRevealedPhones((prev) => ({
+//       ...prev,
+//       [phoneId]: phone,
+//     }));
+//   };
 
   // Route: /pet-shop/:areaName
   const { areaName } = useParams();
@@ -372,15 +502,36 @@ const renderFormattedContent = (content) => {
             </Col>
           )} */}
           {currentAreaData['breeders list'] && (
+  <Col md={12} className="d-flex align-items-stretch">
+    <Card className="custom-card w-100 p-4">
+      <Card.Body className="p-0">
+        <PhoneRevealHtml
+          html={renderFormattedContent(currentAreaData['breeders list']).__html}
+          category="chihuahua_puppies"
+          location={currentAreaData?.Areas || currentAreaData?.Area || area[0]}
+        />
+      </Card.Body>
+    </Card>
+  </Col>
+)}
+
+          {/* {currentAreaData['breeders list'] && (
             <Col md={12} className="d-flex align-items-stretch">
               <Card className="custom-card w-100 p-4">
                 <Card.Body 
                     className="excel-content p-0"
-                    dangerouslySetInnerHTML={renderFormattedContent(currentAreaData['breeders list'])}
+                    onClick={(e) =>
+                      handleRevealPhoneClick(e, 'chihuahua_puppies', currentAreaData?.Areas || currentAreaData?.Area || area[0])
+                    }
+                    dangerouslySetInnerHTML={{
+                      __html: formatPhoneNumbersInHtml(
+                        renderFormattedContent(currentAreaData['breeders list']).__html
+                      ),
+                    }}
                     />
               </Card>
             </Col>
-          )}
+          )} */}
 
           {/* {currentAreaData['Pricing & Commercial Data'] && (
             <Col md={12} className="d-flex align-items-stretch">

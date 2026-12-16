@@ -39,6 +39,24 @@ export default function FooterDirectoryCategory() {
   }, {
       categoryName: "Pet Insurance in India",
       categorySlug: "pet-insurance-in-india"
+  }, {
+      categoryName: "Persian Cat for Sale",
+      categorySlug: "persian-cat-for-sale"
+  }, {
+      categoryName: "Doberman Puppies for Sale",
+      categorySlug: "doberman-puppies-for-sale"
+  }, {
+      categoryName: "Pet Cemeteries And Crematoriums",
+      categorySlug: "pet-cemeteries-and-crematoriums"
+  }, {
+      categoryName: "Pet Friendly Hotels",
+      categorySlug: "pet-friendly-hotels"
+  }, {
+      categoryName: "Dog Trainer",
+      categorySlug: "dog-trainer"
+  }, {
+      categoryName: "Pet Food",
+      categorySlug: "pet-food"
   }];
 
   // Filter categories by search term

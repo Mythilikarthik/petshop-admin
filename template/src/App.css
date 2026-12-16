@@ -148,6 +148,44 @@ body {
   to { opacity: 1; transform: translateY(0); }
 }
 
+/* pseo-view-button */
+.view-phone-btn {
+  
+  background-color: #fff5f0;
+  color: #ff4e00;
+  border: 1.5px solid #ff4e00;
+  border-radius: 50px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.view-phone-btn:hover {
+  background-color: #ff4e00;
+  color: #ffffff;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 14px rgba(255, 78, 0, 0.22);
+}
+
+.view-phone-btn:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 4px rgba(255, 78, 0, 0.15);
+}
+
+.view-phone-btn:focus-visible {
+  outline: 2px solid rgba(255, 78, 0, 0.4);
+  outline-offset: 2px;
+}
+
+.revealed-phone-text {
+  color: #111827;
+  font-weight: 700;
+  font-size: 0.95rem;
+  margin-left: 4px;
+  letter-spacing: 0.3px;
+}
+/* end pseo view button */
+
 
 @media (max-width: 768px) {
   .grecaptcha-badge {

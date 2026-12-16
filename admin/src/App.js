@@ -154,7 +154,7 @@ function App() {
           <Route path='/offers-management' element={<OfferListings />} />
           <Route path='/add-edit-offers' element={<AddEditOffers />} />
           <Route path='/offers-analytics' element={<OffersAnalytics />} />
-          <Route path='/payment-settings' element={<PaymentSettings/>} />
+          <Route path='/payment-settings' element={<PaymentSettings/>} />          
           
 
         </Route>

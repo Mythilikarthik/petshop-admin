@@ -72,7 +72,7 @@ const router = express.Router();
 const { SitemapStream, streamToPromise } = require('sitemap');
 const { Readable } = require('stream');
 const path = require('path');
-const XLSX = require('xlsx'); // 💡 Import xlsx
+const XLSX = require('xlsx');
 
 // --- Import your existing Mongoose Models here ---
 const Blog = require('../Models/Blog'); 
@@ -98,6 +98,12 @@ router.get('/sitemap.xml', async (req, res) => {
       { url: '/chihuahua-puppies-for-sale', changefreq: 'daily', priority: 0.9 },
       { url: '/german-shepherd-puppies-for-sale', changefreq: 'daily', priority: 0.9 },
       { url: '/labrador-puppies-for-sale', changefreq: 'daily', priority: 0.9 },
+      { url: '/doberman-puppies-for-sale', changefreq: 'daily', priority: 0.9 },
+      { url: '/pet-friendly-hotels', changefreq: 'daily', priority: 0.9 },
+      { url: '/dog-trainer', changefreq: 'daily', priority: 0.9 },
+      { url: '/pet-food', changefreq: 'daily', priority: 0.9 },
+      { url: '/pet-cemeteries-and-crematoriums', changefreq: 'daily', priority: 0.9 },
+      { url: '/persian-cat-for-sale', changefreq: 'daily', priority: 0.9 },
       { url: '/pet-insurance-in-india', changefreq: 'daily', priority: 0.9 },
       { url: '/pet-grooming-south-india', changefreq: 'daily', priority: 0.9 },
       { url: '/blog', changefreq: 'daily', priority: 0.8 },
@@ -222,6 +228,155 @@ router.get('/sitemap.xml', async (req, res) => {
           // This matches your frontend route: /pet-shop/:areaName
           links.push({
             url: `/labrador-puppies-for-sale/${areaSlug}`, 
+            changefreq: 'weekly',
+            priority: 0.7
+          });
+        }
+      });
+    } catch (excelError) {
+      console.error('Error reading Excel file for sitemap:', excelError);
+    }
+
+    try {
+      // Adjust the relative path to point to your actual Excel file location on the server
+      const excelPath = path.join(__dirname, '../assets/doberman.xlsx'); 
+      //console.log("Path", excelPath);
+      const workbook = XLSX.readFile(excelPath);
+      const firstSheetName = workbook.SheetNames[0];
+      const sheet = workbook.Sheets[firstSheetName];
+      const parsedRows = XLSX.utils.sheet_to_json(sheet);
+
+      // Loop through each row and create the subpage URL pattern
+      parsedRows.forEach(row => {
+        if (row && row.Areas) {
+          const areaSlug = createSlug(row.Areas);
+          // This matches your frontend route: /pet-shop/:areaName
+          links.push({
+            url: `/doberman-puppies-for-sale/${areaSlug}`, 
+            changefreq: 'weekly',
+            priority: 0.7
+          });
+        }
+      });
+    } catch (excelError) {
+      console.error('Error reading Excel file for sitemap:', excelError);
+    }
+    try {
+      // Adjust the relative path to point to your actual Excel file location on the server
+      const excelPath = path.join(__dirname, '../assets/pet-friendly-hotels.xlsx'); 
+      //console.log("Path", excelPath);
+      const workbook = XLSX.readFile(excelPath);
+      const firstSheetName = workbook.SheetNames[0];
+      const sheet = workbook.Sheets[firstSheetName];
+      const parsedRows = XLSX.utils.sheet_to_json(sheet);
+
+      // Loop through each row and create the subpage URL pattern
+      parsedRows.forEach(row => {
+        if (row && row.Areas) {
+          const areaSlug = createSlug(row.Areas);
+          // This matches your frontend route: /pet-shop/:areaName
+          links.push({
+            url: `/pet-friendly-hotels/${areaSlug}`, 
+            changefreq: 'weekly',
+            priority: 0.7
+          });
+        }
+      });
+    } catch (excelError) {
+      console.error('Error reading Excel file for sitemap:', excelError);
+    }
+    try {
+      // Adjust the relative path to point to your actual Excel file location on the server
+      const excelPath = path.join(__dirname, '../assets/dog-trainer.xlsx'); 
+      //console.log("Path", excelPath);
+      const workbook = XLSX.readFile(excelPath);
+      const firstSheetName = workbook.SheetNames[0];
+      const sheet = workbook.Sheets[firstSheetName];
+      const parsedRows = XLSX.utils.sheet_to_json(sheet);
+
+      // Loop through each row and create the subpage URL pattern
+      parsedRows.forEach(row => {
+        if (row && row.Areas) {
+          const areaSlug = createSlug(row.Areas);
+          // This matches your frontend route: /pet-shop/:areaName
+          links.push({
+            url: `/dog-trainer/${areaSlug}`, 
+            changefreq: 'weekly',
+            priority: 0.7
+          });
+        }
+      });
+    } catch (excelError) {
+      console.error('Error reading Excel file for sitemap:', excelError);
+    }
+
+    try {
+      // Adjust the relative path to point to your actual Excel file location on the server
+      const excelPath = path.join(__dirname, '../assets/pet-foods.xlsx'); 
+      //console.log("Path", excelPath);
+      const workbook = XLSX.readFile(excelPath);
+      const firstSheetName = workbook.SheetNames[0];
+      const sheet = workbook.Sheets[firstSheetName];
+      const parsedRows = XLSX.utils.sheet_to_json(sheet);
+
+      // Loop through each row and create the subpage URL pattern
+      parsedRows.forEach(row => {
+        if (row && row.Service) {
+          const areaSlug = createSlug(row.Service);
+          // This matches your frontend route: /pet-shop/:areaName
+          links.push({
+            url: `/pet-food/${areaSlug}`, 
+            changefreq: 'weekly',
+            priority: 0.7
+          });
+        }
+      });
+    } catch (excelError) {
+      console.error('Error reading Excel file for sitemap:', excelError);
+    }
+
+    try {
+      // Adjust the relative path to point to your actual Excel file location on the server
+      const excelPath = path.join(__dirname, '../assets/pet-cemeteries.xlsx'); 
+      //console.log("Path", excelPath);
+      const workbook = XLSX.readFile(excelPath);
+      const firstSheetName = workbook.SheetNames[0];
+      const sheet = workbook.Sheets[firstSheetName];
+      const parsedRows = XLSX.utils.sheet_to_json(sheet);
+
+      // Loop through each row and create the subpage URL pattern
+      parsedRows.forEach(row => {
+        if (row && row.cities) {
+          const areaSlug = createSlug(row.cities);
+          // This matches your frontend route: /pet-shop/:areaName
+          links.push({
+            url: `/pet-cemeteries-and-crematoriums/${areaSlug}`, 
+            changefreq: 'weekly',
+            priority: 0.7
+          });
+        }
+      });
+    } catch (excelError) {
+      console.error('Error reading Excel file for sitemap:', excelError);
+    }
+
+
+    try {
+      // Adjust the relative path to point to your actual Excel file location on the server
+      const excelPath = path.join(__dirname, '../assets/persian-cat.xlsx'); 
+      //console.log("Path", excelPath);
+      const workbook = XLSX.readFile(excelPath);
+      const firstSheetName = workbook.SheetNames[0];
+      const sheet = workbook.Sheets[firstSheetName];
+      const parsedRows = XLSX.utils.sheet_to_json(sheet);
+
+      // Loop through each row and create the subpage URL pattern
+      parsedRows.forEach(row => {
+        if (row && row.Areas) {
+          const areaSlug = createSlug(row.Areas);
+          // This matches your frontend route: /pet-shop/:areaName
+          links.push({
+            url: `/persian-cat-for-sale/${areaSlug}`, 
             changefreq: 'weekly',
             priority: 0.7
           });

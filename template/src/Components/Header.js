@@ -452,7 +452,14 @@ const getPageTitle = () => {
   rel="noopener noreferrer"
   className="btn d-flex align-items-center gap-2 text-white px-3 py-2 rounded-pill shadow-sm text-decoration-none"
   style={{ backgroundColor: '#25D366', fontSize: '14px', fontWeight: 600 }}
-  title="Chat with us on WhatsApp"
+  title="Chat with us on WhatsApp" 
+  onClick={() => {
+    if (typeof window !== 'undefined' && typeof window.gtag === 'function') {
+      window.gtag('event', 'whatsapp_click', {
+        button_location: 'Header',
+      });
+    }
+  }}
 >
   <FaWhatsapp size={18} />
   <span className="d-none d-xl-inline">WhatsApp</span>
