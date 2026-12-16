@@ -15,6 +15,7 @@ const CATEGORY_SHORT_CODES = {
   persian_cat: 'pc',
   doberman: 'db',
   pet_cemeteries_crematoriums: 'pcc',
+  pet_food: 'pf',
 };
 
 const toSlugPart = (text) =>
