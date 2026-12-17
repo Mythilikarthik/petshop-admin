@@ -700,11 +700,11 @@
 
 // without parapair
 import React, { useEffect, useMemo, useState } from "react";
-import { useParams } from "react-router-dom";
+import { Link, useParams } from "react-router-dom";
 import { Container, Row, Col, Spinner, Alert, Modal } from "react-bootstrap";
 import { DiscussionEmbed } from "disqus-react"; // <-- ADD THIS
 import { Helmet } from "react-helmet-async";
-import { FaWhatsapp, FaPaw } from "react-icons/fa";
+import { FaWhatsapp, FaPaw, FaChevronRight } from "react-icons/fa";
 
 const API_BASE =
   process.env.NODE_ENV === "production"
@@ -733,6 +733,51 @@ const blogStyles = `
     object-fit: cover !important;
     object-position: center 28% !important;
     display: block !important;
+  }
+
+  /* Breadcrumb section */
+  .editorial-blog .editorial-breadcrumb-wrap {
+    margin-top: 18px;
+    margin-bottom: 12px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .editorial-blog .editorial-breadcrumb {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    list-style: none;
+    margin: 0;
+    padding: 10px 18px;
+    background-color: #ffffff !important;
+    border: 1px solid #e7e2d8 !important;
+    border-radius: 12px !important;
+    box-shadow: 0 6px 18px rgba(15, 23, 42, 0.04) !important;
+    font-size: 14.5px !important;
+  }
+
+  .editorial-blog .editorial-breadcrumb-link {
+    color: #ea580c !important;
+    text-decoration: none !important;
+    font-weight: 600;
+  }
+
+  .editorial-blog .editorial-breadcrumb-link:hover {
+    text-decoration: underline !important;
+  }
+
+  .editorial-blog .editorial-breadcrumb-sep {
+    color: #9ca3af;
+    font-size: 11px;
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .editorial-blog .editorial-breadcrumb-current {
+    color: #4b5563;
+    font-weight: 500;
   }
 
   /* 2. Floating card background */
@@ -1052,7 +1097,36 @@ const BlogDetail = () => {
           )}
         </div>
 
-        <Container className="editorial-container mt-5">
+        {/* Breadcrumb Section Before Main Container */}
+        <div className="editorial-breadcrumb-wrap mt-5">
+          <Container>
+            <nav aria-label="breadcrumb">
+              <ol className="editorial-breadcrumb">
+                <li>
+                  <Link to="/" className="editorial-breadcrumb-link">
+                    Home
+                  </Link>
+                </li>
+                <li className="editorial-breadcrumb-sep" aria-hidden="true">
+                  <FaChevronRight/>
+                </li>
+                <li>
+                  <Link to="/blog" className="editorial-breadcrumb-link">
+                    Blog
+                  </Link>
+                </li>
+                <li className="editorial-breadcrumb-sep" aria-hidden="true">
+                  <FaChevronRight />
+                </li>
+                <li className="editorial-breadcrumb-current" aria-current="page">
+                  {blog.title}
+                </li>
+              </ol>
+            </nav>
+          </Container>
+        </div>
+
+        <Container className="editorial-container mt-2">
           <Row className="">
             <Col md={12}>
               <div className="editorial-sheet">
