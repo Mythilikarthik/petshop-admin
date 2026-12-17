@@ -768,8 +768,18 @@ const blogStyles = `
   .editorial-blog .editorial-para {
     margin-bottom: 16px !important;
   }
-
   .editorial-blog .editorial-heading {
+    color: #111827;
+    font-size: 1.05rem;
+    font-weight: 700;
+    margin-top: 1.5rem;
+    margin-bottom: 0.5rem;
+    background: #fff5f0;
+    padding: 8px 14px;
+    border-radius: 8px;
+    border-left: 3px solid #ff4e00;
+  }
+  .editorial-blog .editorial-heading, .editorial-blog h2.editorial-heading  {
     background-color: #fff7ed !important;
     border-left: 4px solid #ea580c !important;
     padding: 10px 14px !important;
