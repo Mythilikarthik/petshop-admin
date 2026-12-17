@@ -770,13 +770,13 @@ const blogStyles = `
   }
   .editorial-blog h3.editorial-heading {
     color: #111827;
-    font-size: 1.05rem;
+    font-size: 1.05rem !important;
     font-weight: 700;
     margin-top: 1.5rem;
     margin-bottom: 0.5rem;
     background: #fff5f0;
     padding: 8px 14px;
-    border-radius: 8px;
+    border-radius: 8px !important;
     border-left: 3px solid #ff4e00;
   }
   .editorial-blog .editorial-heading, .editorial-blog h2.editorial-heading  {
