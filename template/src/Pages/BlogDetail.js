@@ -737,7 +737,7 @@ const blogStyles = `
 
   /* 2. Floating card background */
   .editorial-blog .editorial-container {
-    margin-top: -48px;
+    
     position: relative;
     z-index: 2;
   }
@@ -1042,7 +1042,7 @@ const BlogDetail = () => {
           )}
         </div>
 
-        <Container className="editorial-container">
+        <Container className="editorial-container mt-5">
           <Row className="">
             <Col md={12}>
               <div className="editorial-sheet">
