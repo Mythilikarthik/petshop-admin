@@ -768,7 +768,7 @@ const blogStyles = `
   .editorial-blog .editorial-para {
     margin-bottom: 16px !important;
   }
-  .editorial-blog .editorial-heading {
+  .editorial-blog h3.editorial-heading {
     color: #111827;
     font-size: 1.05rem;
     font-weight: 700;
