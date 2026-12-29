@@ -61,6 +61,8 @@ import PetFriendlyHotels from './Pages/PetFriendlyHotels';
 import PetFriendlyHotelsDirectory from './Pages/PetFriendlyHotelsDirectory';
 import DogTrainer from './Pages/DogTrainer';
 import DogTrainerDirectory from './Pages/DogTrainerDirectory';
+import PetAdoption from './Pages/PetAdoption';
+import PetAdoptionDirectory from './Pages/PetAdoptionDirectory';
 import PetFood from './Pages/PetFood';
 import PetFoodDirectory from './Pages/PetFoodDirectory';
 
@@ -263,6 +265,8 @@ function AppContent() {
         <Route path='/dog-trainer' element={<DogTrainerDirectory />} />
         <Route path='/pet-food/:serviceName' element={<PetFood />} />
         <Route path='/pet-food' element={<PetFoodDirectory />} />
+        <Route path='/pet-adoption/:cityName' element={<PetAdoption />} />
+        <Route path='/pet-adoption' element={<PetAdoptionDirectory />} />
 
         <Route path='/pet-insurance-in-india/:categories' element={<PetInsuranceInIndia />} />
         <Route path='/pet-insurance-in-india' element={<PetInsuranceInIndiaDirectory />} />

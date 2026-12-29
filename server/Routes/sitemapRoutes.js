@@ -101,6 +101,7 @@ router.get('/sitemap.xml', async (req, res) => {
       { url: '/doberman-puppies-for-sale', changefreq: 'daily', priority: 0.9 },
       { url: '/pet-friendly-hotels', changefreq: 'daily', priority: 0.9 },
       { url: '/dog-trainer', changefreq: 'daily', priority: 0.9 },
+      { url: '/pet-adoption', changefreq: 'daily', priority: 0.9 },
       { url: '/pet-food', changefreq: 'daily', priority: 0.9 },
       { url: '/pet-cemeteries-and-crematoriums', changefreq: 'daily', priority: 0.9 },
       { url: '/persian-cat-for-sale', changefreq: 'daily', priority: 0.9 },
@@ -301,6 +302,30 @@ router.get('/sitemap.xml', async (req, res) => {
           // This matches your frontend route: /pet-shop/:areaName
           links.push({
             url: `/dog-trainer/${areaSlug}`, 
+            changefreq: 'weekly',
+            priority: 0.7
+          });
+        }
+      });
+    } catch (excelError) {
+      console.error('Error reading Excel file for sitemap:', excelError);
+    }
+    try {
+      // Adjust the relative path to point to your actual Excel file location on the server
+      const excelPath = path.join(__dirname, '../assets/pet-adoption.xlsx'); 
+      //console.log("Path", excelPath);
+      const workbook = XLSX.readFile(excelPath);
+      const firstSheetName = workbook.SheetNames[0];
+      const sheet = workbook.Sheets[firstSheetName];
+      const parsedRows = XLSX.utils.sheet_to_json(sheet);
+
+      // Loop through each row and create the subpage URL pattern
+      parsedRows.forEach(row => {
+        if (row && row.Cities) {
+          const areaSlug = createSlug(row.Cities);
+          // This matches your frontend route: /pet-shop/:areaName
+          links.push({
+            url: `/pet-adoption/${areaSlug}`, 
             changefreq: 'weekly',
             priority: 0.7
           });

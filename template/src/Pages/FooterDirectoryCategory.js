@@ -57,6 +57,9 @@ export default function FooterDirectoryCategory() {
   }, {
       categoryName: "Pet Food",
       categorySlug: "pet-food"
+  }, {
+      categoryName: "Pet Adoption",
+      categorySlug: "pet-adoption"
   }];
 
   // Filter categories by search term
