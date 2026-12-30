@@ -66,6 +66,7 @@ import OfferListings from './Pages/OffersManagement';
 import OffersAnalytics from './Pages/OffersAnalytics';
 import AddEditOffers from './Pages/AddEditOffers';
 import PaymentSettings from './Pages/PaymentSettings';
+import AnalyticsDashboard from './Pages/AnalyticsDashboard';
 
 function App() {
   
@@ -154,7 +155,8 @@ function App() {
           <Route path='/offers-management' element={<OfferListings />} />
           <Route path='/add-edit-offers' element={<AddEditOffers />} />
           <Route path='/offers-analytics' element={<OffersAnalytics />} />
-          <Route path='/payment-settings' element={<PaymentSettings/>} />          
+          <Route path='/payment-settings' element={<PaymentSettings/>} />   
+          <Route path='/analytics-dashboard' element={<AnalyticsDashboard/>} />          
           
 
         </Route>

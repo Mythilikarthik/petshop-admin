@@ -132,6 +132,7 @@ import {
   MdPeople,
   MdQueryStats,
   MdLocalOffer,
+  MdBarChart,
 } from "react-icons/md";
 import {
   GiDogHouse,
@@ -211,6 +212,7 @@ const menuItems = [
       { name: "Revenue Tracking", path: "/revenue-tracking", icon: <MdAttachMoney /> },
     ]
    },
+   { name: "Analytics - Event Count", path: "/analytics-dashboard", icon: <MdBarChart /> },
 
   
   { name: "Logout", path: "/logout", icon: <MdLogout /> },
