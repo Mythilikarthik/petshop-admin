@@ -992,50 +992,70 @@ const Dashboard = () => {
       {/* === Charts Section === */}
       <Row className="mb-4">
         <Col lg={6} sm={12} className='mb-3'>
-          <Card className='shadow-sm p-3 '>
-            <h5 className='d-flex gap-1 align-items-center mb-3 font-magenta'> <MdShowChart /> Top-Performing Categories</h5>
-            <Card.Body style={{ height: 400 }}>
-              <Form.Group className="mb-3">
-                <div style={{"position" : "relative"}}>
-                  <Form.Select
-                    name="city"
-                    value={selectedCity}
-                    onChange={(e) => setSelectedCity(e.target.value)}
-                  >
-                    <option value="">--Select City--</option>
-                    {cityList.map((c) => (
-                      <option key={c._id} value={c._id}>{c.city}</option>
-                    ))}
-                  </Form.Select>
-                  {selectedCity && (
-                    <span onClick={() => setSelectedCity("")} style={{ position: "absolute", right: "45px", top: "50%", transform: "translateY(-50%)", cursor: "pointer", fontSize: "18px", color: "#888" }}>✕</span>
-                  )}
-                </div>
-              </Form.Group>
+  <Card className='shadow-sm p-3'>
+    <h5 className='d-flex gap-1 align-items-center mb-3 font-magenta'>
+      <MdShowChart /> Top-Performing Categories
+    </h5>
+    <Card.Body className='p-0'>
+      <Form.Group className="mb-3">
+        <div style={{ position: "relative" }}>
+          <Form.Select
+            name="city"
+            value={selectedCity}
+            onChange={(e) => setSelectedCity(e.target.value)}
+          >
+            <option value="">--Select City--</option>
+            {cityList.map((c) => (
+              <option key={c._id} value={c._id}>{c.city}</option>
+            ))}
+          </Form.Select>
+          {selectedCity && (
+            <span
+              onClick={() => setSelectedCity("")}
+              style={{
+                position: "absolute",
+                right: "45px",
+                top: "50%",
+                transform: "translateY(-50%)",
+                cursor: "pointer",
+                fontSize: "18px",
+                color: "#888"
+              }}
+            >
+              ✕
+            </span>
+          )}
+        </div>
+      </Form.Group>
 
-              <ResponsiveContainer width="100%" height="100%">
-                <PieChart>
-                  <Pie
-                    data={categoryData}
-                    cx="50%"
-                    cy="50%"
-                    labelLine={false}
-                    outerRadius={100}
-                    fill="#8884d8"
-                    dataKey="value"
-                    label={({ name, percent }) => `${name} ${(percent * 100).toFixed(0)}%`}
-                  >
-                    {categoryData.map((entry, index) => (
-                      <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
-                    ))}
-                  </Pie>
-                  <Tooltip />
-                  <Legend />
-                </PieChart>
-              </ResponsiveContainer>
-            </Card.Body>
-          </Card>
-        </Col>
+      <div style={{ width: "100%", height: 400 }}>
+        <ResponsiveContainer width="100%" height="100%">
+          <PieChart>
+            <Pie
+              data={categoryData}
+              cx="50%"
+              cy="45%"
+              labelLine={false}
+              outerRadius={95}
+              fill="#8884d8"
+              dataKey="value"
+              label={({ name, percent }) =>
+                percent >= 0.05 ? `${name} ${(percent * 100).toFixed(0)}%` : ""
+              }
+            >
+              {categoryData.map((entry, index) => (
+                <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
+              ))}
+            </Pie>
+            <Tooltip />
+            <Legend wrapperStyle={{ maxHeight: 80, overflowY: "auto", fontSize: 12 }} />
+          </PieChart>
+        </ResponsiveContainer>
+      </div>
+    </Card.Body>
+  </Card>
+</Col>
+
 
         <Col lg={6} sm={12} className='mb-3'>
           <Card className='shadow-sm p-3 '>
